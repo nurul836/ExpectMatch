@@ -27,6 +27,7 @@ const server = createServer((req, res) => {
       ".js": "application/javascript",
       ".woff2": "font/woff2",
       ".webp": "image/webp",
+      ".svg": "image/svg+xml",
     }[path.extname(file)] || "text/plain",
   );
   fs.createReadStream(file).pipe(res);
@@ -45,6 +46,30 @@ try {
     });
     const check = async (label) => {
       await p.waitForTimeout(130);
+      assert.equal(
+        await p
+          .locator("header .brand img:visible, footer .brand img:visible")
+          .count(),
+        2,
+        label,
+      );
+      assert(
+        await p.evaluate(() => {
+          const brand = document
+            .querySelector("header .brand")
+            .getBoundingClientRect();
+          const dashboard = document
+            .querySelector("header .dark")
+            .getBoundingClientRect();
+          return (
+            brand.right < dashboard.left &&
+            Math.abs(
+              brand.y + brand.height / 2 - dashboard.y - dashboard.height / 2,
+            ) < 2
+          );
+        }),
+        label + " header alignment",
+      );
       assert(
         await p.evaluate(
           () => document.documentElement.scrollWidth <= innerWidth,
@@ -70,6 +95,19 @@ try {
     };
     await p.goto(url, { waitUntil: "networkidle" });
     await check("home");
+    assert.equal(
+      await p
+        .locator('link[rel="icon"]')
+        .first()
+        .evaluate((el) => el.href),
+      url + "em.svg",
+    );
+    assert.equal(
+      await p
+        .locator("header .brand img")
+        .evaluate((el) => el.naturalWidth > 0),
+      true,
+    );
     await p.screenshot({ path: ".local/home" + width + ".png" });
     await click(width > 900 ? "nav button" : ".mobile");
     await click('nav a[href="#ad"]');
@@ -84,6 +122,9 @@ try {
     await click(".compare button");
     await click(".compareGrid a");
     await p.locator(".detail").waitFor();
+    await p.emulateMedia({ media: "print" });
+    assert(await p.locator("header .brand").isVisible());
+    await p.emulateMedia({ media: "screen" });
     await go("finder");
     await click('[aria-label="Image search"]');
     await p.locator("input[type=file]").setInputFiles("public/1.webp");
@@ -106,6 +147,11 @@ try {
     await go("history");
     await click('[aria-label="Delete search"]');
     await click(".list button");
+    await click("footer .brand");
+    await p.locator(".hero").waitFor();
+    await go("dashboard");
+    await click("header .brand");
+    await p.locator(".hero").waitFor();
     assert.deepEqual(errors, []);
     console.log("Passed", width);
     await p.close();

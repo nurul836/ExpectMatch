@@ -56,17 +56,27 @@ strong {
   line-height: 1.23;
   letter-spacing: -0.035em;
 }
-.brand {
-  font-size: 24px;
-  letter-spacing: -1.25px;
-  gap: 0;
+.brand,
+.brand:hover {
+  color: var(--ink);
+  flex: none;
+  font-size: 23.5px;
+  font-weight: 775;
+  letter-spacing: -0.055em;
+  gap: 0.36em;
+  line-height: 1;
+  min-height: 40px;
 }
-.brand svg {
-  width: 34px;
-  height: 39px;
-  margin-right: 8px;
+.brand img {
+  width: 1.7em;
+  height: auto;
+  flex: none;
 }
-.brand span,
+.brand b {
+  font-weight: inherit;
+  margin-left: 0.025em;
+  color: var(--green);
+}
 .accent,
 a:hover,
 button:hover {
@@ -708,11 +718,7 @@ select {
     height: 66px;
   }
   .brand {
-    font-size: 19px;
-  }
-  .brand svg {
-    width: 26px;
-    margin-right: 4px;
+    font-size: clamp(17px, 4.8vw, 19px);
   }
   .dark {
     font-size: 12px;
@@ -921,7 +927,8 @@ select {
   }
 }
 @media print {
-  header,
+  header nav,
+  header .row > div,
   footer,
   button,
   .inner > a {
@@ -932,6 +939,9 @@ select {
   }
   .inner {
     padding: 0;
+  }
+  header > .row {
+    height: 48px;
   }
   .detail img {
     height: 120px;

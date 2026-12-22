@@ -28,6 +28,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { products as items, examples, matches } from "./catalog";
+import Logo from "./Logo";
 
 const tools = [
   {
@@ -82,24 +83,6 @@ const icons = [LayoutGrid, Heart, History, FileCheck2];
 type Entry = { query: string; tool: string; id?: number };
 function Photo({ id }: { id: number }) {
   return <img src={"./" + id + ".webp"} alt={items[id].name} />;
-}
-function Brand() {
-  return (
-    <a className="brand flex items-center" href="#home">
-      <svg viewBox="0 0 40 44" width="35" fill="none">
-        <path d="M20 1 38 8V20Q37 35 20 43Q3 35 2 20V8Z" fill="#03b49c" />
-        <path d="M20 1V43Q3 35 2 20V8Z" fill="#008b80" />
-        <path
-          d="m11 21 6 6L30 14"
-          stroke="white"
-          strokeWidth="4.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </svg>
-      Expect<span>Match</span>
-    </a>
-  );
 }
 function HeroArt() {
   return (
@@ -658,7 +641,7 @@ export default function App() {
     <div onClick={() => setMenu("")}>
       <header>
         <div className="wrap row">
-          <Brand />
+          <Logo />
           <nav className={menu === "mobile" ? "open" : ""}>
             <a className={home ? "accent" : ""} href="#home">
               Home
@@ -902,7 +885,7 @@ export default function App() {
         </main>
       )}
       <footer className="wrap row">
-        <Brand />
+        <Logo />
         <p>Interactive demo · Simulated AI results, prices and reports</p>
       </footer>
     </div>
